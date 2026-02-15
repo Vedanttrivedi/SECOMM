@@ -1,7 +1,18 @@
 package com.app.secomm.models;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table(name="Category")
 public class Category
 {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY) //automatically add primary key
+    private long id;
+
+    private String name;
+
+
     public long getId() {
         return id;
     }
@@ -18,8 +29,7 @@ public class Category
         this.name = name;
     }
 
-    private long id;
-    private String name;
+
 
     @Override
     public String toString() {
